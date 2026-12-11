@@ -24,7 +24,16 @@ Medição com sf 2.163.1 e Node 22.23.5, num Linux de 2 vCPUs, pegando a mediana
 | `sf config list` | 1419 ms | 1106 ms | −22% |
 | `sf org list` | 1449 ms | 934 ms | −36% |
 
-No Windows os tempos absolutos são maiores (antivírus, sistema de arquivos e os shims do Git Bash). Para ver o ganho na sua máquina, rode `sf-turbo bench`.
+O CI roda o `sf-turbo bench` de verdade em cada sistema (sf 2.161, `sf --version`, mediana de 3 execuções):
+
+| Runner do GitHub Actions | Padrão | sf-turbo | |
+|---|---|---|---|
+| Windows + Git Bash, Node 24 | 1705 ms | 1188 ms | −30% |
+| Windows + Git Bash, Node 22 | 1982 ms | 1495 ms | −25% |
+| Ubuntu, Node 24 | 459 ms | 313 ms | −32% |
+| macOS, Node 24 | 274 ms | 203 ms | −26% |
+
+Para ver o ganho na sua máquina, rode `sf-turbo bench`.
 
 ## Instalar
 
