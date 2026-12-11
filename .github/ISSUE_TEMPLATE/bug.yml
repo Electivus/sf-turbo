@@ -1,0 +1,33 @@
+name: Bug
+description: O sf-turbo quebrou algo ou não acelerou o sf
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: O que aconteceu
+      description: Comando rodado, o que esperava e o que veio.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Saída de `sf-turbo status` e `sf-turbo doctor`
+      description: Revise antes de colar; remova nomes de usuário ou caminhos que não quer expor.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: shell
+    attributes:
+      label: Shell
+      options: [Git Bash (Windows), zsh (macOS), bash (macOS), bash (Linux), outro]
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Como o sf foi instalado
+      options: [npm, instalador oficial, outro (Volta, pnpm, Homebrew…)]
+    validations:
+      required: true

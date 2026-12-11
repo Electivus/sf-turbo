@@ -1,5 +1,10 @@
 # sf-turbo
 
+[![ci](https://github.com/Electivus/sf-turbo/actions/workflows/ci.yml/badge.svg)](https://github.com/Electivus/sf-turbo/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+> **English:** a shell function that makes the Salesforce CLI (`sf`) start 20–35% faster without touching any of its files. It calls `node` + `bin/run.js` directly (skipping the npm/installer shims), turns on Node's compile cache and skips the per-command log worker thread and telemetry upload. Works in Git Bash on Windows, zsh/bash on macOS and Linux. Run `bash install.sh`, then `sf-turbo bench`.
+
 Deixa o Salesforce CLI (`sf`) mais rápido no terminal **sem alterar nenhum arquivo do @salesforce/cli**. É uma função de shell, junto com variáveis de ambiente e configurações que o próprio sf já suporta. Funciona no Git Bash do Windows, no zsh/bash do macOS e no Linux.
 
 ## O que muda
@@ -84,4 +89,12 @@ setx SF_DISABLE_LOG_FILE true      # opcional: só para quem não precisa dos lo
 - `resolve.mjs`: detecta a instalação (npm, instalador ou instalador autoatualizado em `%LOCALAPPDATA%\sf\client` ou `~/.local/share/sf/client`) e escolhe o node certo.
 - `doctor.mjs`: diagnóstico.
 - `install.sh`: instalação idempotente.
-- `test/`: testes do detector de instalação (`npm test`).
+- `test/`: testes do detector de instalação (`npm test`) e teste de ponta a ponta com o sf real (`test/integration.sh`), que o CI roda em Linux, macOS e Windows (Git Bash) com Node 22 e 24.
+
+## Contribuir e segurança
+
+Veja [CONTRIBUTING.md](CONTRIBUTING.md). Vulnerabilidades: [SECURITY.md](SECURITY.md).
+
+## Aviso
+
+Projeto independente, sem vínculo com a Salesforce. "Salesforce" e "Salesforce CLI" são marcas da Salesforce, Inc. Licença [MIT](LICENSE).

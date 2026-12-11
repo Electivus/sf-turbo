@@ -30,11 +30,13 @@ _sf_turbo_resolve() {
   mkdir -p "$SF_TURBO_CACHE_DIR" || return 1
   command node "$SF_TURBO_HOME/resolve.mjs" "$real" "$SF_TURBO_CACHE_DIR" >"$SF_TURBO_STATE.tmp" 2>/dev/null &&
     mv -f "$SF_TURBO_STATE.tmp" "$SF_TURBO_STATE" || return 1
+  # shellcheck source=/dev/null
   . "$SF_TURBO_STATE"
 }
 
 # fast path uses only shell builtins (no forks); re-resolves when the CLI was updated
 _sf_turbo_ready() {
+  # shellcheck source=/dev/null
   if [ -z "${SF_TURBO_KIND:-}" ] && [ -f "$SF_TURBO_STATE" ]; then . "$SF_TURBO_STATE"; fi
   if [ -n "${SF_TURBO_KIND:-}" ] && [ -f "$SF_TURBO_STATE" ] && ! [ "${SF_TURBO_WATCH:-}" -nt "$SF_TURBO_STATE" ]; then
     [ "$SF_TURBO_KIND" = unknown ] && return 1
@@ -43,6 +45,8 @@ _sf_turbo_ready() {
   _sf_turbo_resolve && [ "$SF_TURBO_KIND" != unknown ]
 }
 
+# SF_TURBO_NODE / SF_TURBO_ENTRY / ... come from the sourced state file
+# shellcheck disable=SC2153
 sf() {
   if [ "${SF_TURBO_DISABLE:-}" = 1 ] || ! _sf_turbo_ready; then
     command sf "$@"

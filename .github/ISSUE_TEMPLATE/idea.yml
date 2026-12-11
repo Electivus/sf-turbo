@@ -1,0 +1,11 @@
+name: Ideia ou melhoria
+description: Algo que deixaria o sf mais rápido sem alterar o código dele
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposta
+      description: O que mudar e, se tiver, números de antes e depois.
+    validations:
+      required: true

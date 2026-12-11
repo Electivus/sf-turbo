@@ -5,6 +5,7 @@ set -euo pipefail
 
 src="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 dest="${SF_TURBO_HOME:-$HOME/.sf-turbo}"
+# shellcheck disable=SC2016 # expanded later, when the rc file runs
 line='[ -f "$HOME/.sf-turbo/sf-turbo.sh" ] && . "$HOME/.sf-turbo/sf-turbo.sh"'
 
 command -v node >/dev/null || { echo "node não encontrado no PATH" >&2; exit 1; }
